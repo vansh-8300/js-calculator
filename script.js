@@ -1,104 +1,57 @@
-// Get the HTML elements used by the calculator.
-const firstNumberInput = document.getElementById("firstNumber");
-const secondNumberInput = document.getElementById("secondNumber");
-const resultDisplay = document.getElementById("result");
+const first = document.getElementById("firstNumber");
+const second = document.getElementById("secondNumber");
+const result = document.getElementById("result");
 
-const addButton = document.getElementById("addButton");
-const subtractButton = document.getElementById("subtractButton");
-const multiplyButton = document.getElementById("multiplyButton");
-const divideButton = document.getElementById("divideButton");
-const clearButton = document.getElementById("clearButton");
+// Get and validate the two input numbers.
+function getNumbers() {
+  if (first.value.trim() === "" || second.value.trim() === "") {
+    result.textContent = "Please enter both numbers.";
+    return null;
+  }
 
-// Read and validate both numbers before performing an operation.
-function getInputNumbers() {
-    const firstValue = firstNumberInput.value.trim();
-    const secondValue = secondNumberInput.value.trim();
+  const a = Number(first.value);
+  const b = Number(second.value);
 
-    if (firstValue === "" || secondValue === "") {
-        resultDisplay.textContent = "Please enter both numbers.";
-        return null;
-    }
-
-    const firstNumber = Number(firstValue);
-    const secondNumber = Number(secondValue);
-
-    if (!Number.isFinite(firstNumber) || !Number.isFinite(secondNumber)) {
-        resultDisplay.textContent = "Please enter valid numbers.";
-        return null;
-    }
-
-    return { firstNumber, secondNumber };
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    result.textContent = "Please enter valid numbers.";
+    return null;
+  }
+  return [a, b];
 }
 
-// Display the calculated answer on the webpage.
-function displayResult(answer) {
-    resultDisplay.textContent = String(answer);
-}
-
-// Addition
 function addNumbers() {
-    const numbers = getInputNumbers();
-
-    if (numbers === null) {
-        return;
-    }
-
-    const answer = numbers.firstNumber + numbers.secondNumber;
-    displayResult(answer);
+  const n = getNumbers();
+  if (n) result.textContent = n[0] + n[1];
 }
 
-// Subtraction
 function subtractNumbers() {
-    const numbers = getInputNumbers();
-
-    if (numbers === null) {
-        return;
-    }
-
-    const answer = numbers.firstNumber - numbers.secondNumber;
-    displayResult(answer);
+  const n = getNumbers();
+  if (n) result.textContent = n[0] - n[1];
 }
 
-// Multiplication
 function multiplyNumbers() {
-    const numbers = getInputNumbers();
-
-    if (numbers === null) {
-        return;
-    }
-
-    const answer = numbers.firstNumber * numbers.secondNumber;
-    displayResult(answer);
+  const n = getNumbers();
+  if (n) result.textContent = n[0] * n[1];
 }
 
-// Division
 function divideNumbers() {
-    const numbers = getInputNumbers();
-
-    if (numbers === null) {
-        return;
-    }
-
-    if (numbers.secondNumber === 0) {
-        resultDisplay.textContent = "Error: Cannot divide by zero.";
-        return;
-    }
-
-    const answer = numbers.firstNumber / numbers.secondNumber;
-    displayResult(answer);
+  const n = getNumbers();
+  if (!n) return;
+  if (n[1] === 0) {
+    result.textContent = "Error: Cannot divide by zero.";
+    return;
+  }
+  result.textContent = n[0] / n[1];
 }
 
-// Reset both input fields and the result message.
 function clearCalculator() {
-    firstNumberInput.value = "";
-    secondNumberInput.value = "";
-    resultDisplay.textContent = "Your result will appear here.";
-    firstNumberInput.focus();
+  first.value = "";
+  second.value = "";
+  result.textContent = "Your result will appear here.";
 }
 
-// Connect each button to its corresponding function.
-addButton.addEventListener("click", addNumbers);
-subtractButton.addEventListener("click", subtractNumbers);
-multiplyButton.addEventListener("click", multiplyNumbers);
-divideButton.addEventListener("click", divideNumbers);
-clearButton.addEventListener("click", clearCalculator);
+document.getElementById("addButton").addEventListener("click", addNumbers);
+document.getElementById("subtractButton").addEventListener("click", subtractNumbers);
+document.getElementById("multiplyButton").addEventListener("click", multiplyNumbers);
+document.getElementById("divideButton").addEventListener("click", divideNumbers);
+document.getElementById("clearButton").addEventListener("click", clearCalculator);
