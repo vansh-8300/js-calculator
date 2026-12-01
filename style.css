@@ -1,92 +1,69 @@
-* { box-sizing: border-box; }
-
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
   color: #222;
 }
 
 .calculator-container {
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 24px;
+  align-items: center;
 }
 
 .calculator-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 28px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  width: 360px;
+  padding: 25px;
+  background: white;
 }
 
-h1 { margin: 0 0 8px; text-align: center; font-size: 26px; }
-
-.description {
-  margin: 0 0 24px;
-  color: #666;
+h1, .description {
   text-align: center;
-  font-size: 14px;
-  line-height: 1.5;
 }
 
-.input-group { margin-bottom: 16px; }
-.input-group label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+.input-group {
+  margin: 15px 0;
+}
 
-.input-group input {
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #cbd0d6;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 10px;
+  box-sizing: border-box;
 }
-
-.input-group input:focus { outline: 2px solid #b8d4ff; border-color: #2563eb; }
 
 .operations {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 button {
-  padding: 11px 12px;
-  border: 0;
-  border-radius: 6px;
+  padding: 10px;
+  border: none;
   background: #2563eb;
-  color: #fff;
-  font-size: 14px;
+  color: white;
   cursor: pointer;
 }
 
-button:hover { background: #1d4ed8; }
-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-button:active { background: #1e40af; }
-
 .result-section {
-  margin-top: 22px;
-  padding: 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  background: #f9fafb;
+  margin-top: 20px;
+  padding: 12px;
+  background: #f4f4f4;
 }
 
-.result-section h2 { margin: 0 0 8px; font-size: 16px; }
-#result { display: block; min-height: 22px; overflow-wrap: anywhere; font-size: 15px; }
+#result {
+  display: block;
+}
 
-#clearButton { width: 100%; margin-top: 16px; background: #6b7280; }
-#clearButton:hover { background: #4b5563; }
-
-@media (max-width: 480px) {
-  .calculator-container { padding: 16px; }
-  .calculator-card { padding: 22px 18px; }
-  h1 { font-size: 23px; }
-  .operations { grid-template-columns: 1fr; }
+#clearButton {
+  width: 100%;
+  margin-top: 15px;
+  background: #666;
 }
